@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#chat {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 2px solid #16213e;
+}
+
+#messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 40vh;
+}
+
+.chat-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    max-width: 80%;
+    line-height: 1.4;
+}
+
+.chat-bubble.user {
+    align-self: flex-end;
+    background: #0f3460;
+    color: #e0e0e0;
+    border-bottom-right-radius: 0.25rem;
+}
+
+.chat-bubble.agent {
+    align-self: flex-start;
+    background: #16213e;
+    color: #e0e0e0;
+    border-bottom-left-radius: 0.25rem;
+}
+
+#input-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: #16213e;
+}
+
+#user-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid #0f3460;
+    border-radius: 0.5rem;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-size: 1rem;
+    outline: none;
+}
+
+#user-input:focus {
+    border-color: #e94560;
+}
+
+#mic-btn, #send-btn {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+#mic-btn {
+    background: #0f3460;
+    color: #e0e0e0;
+}
+
+#mic-btn.active {
+    background: #e94560;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#send-btn {
+    background: #e94560;
+    color: white;
+}
+
+#send-btn:hover {
+    background: #c73e54;
+}
+
+ai {
+    display: block;
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.product-card {
+    background: #16213e;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+}
+
+.product-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    background: #0f3460;
+}
+
+.product-info {
+    padding: 0.75rem;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-price {
+    color: #e94560;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-vegan {
+    background: #2ecc71;
+    color: #1a1a2e;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: #e94560;
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: #c73e54;
+}
+
+.btn-success {
+    background: #2ecc71;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+    padding: 0.75rem 2rem;
+}
+
+.btn-success:hover {
+    background: #27ae60;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.btn-lg {
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+}
+
+.cart, .checkout, .confirmation {
+    background: #16213e;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+.cart h2, .checkout h2, .confirmation h2 {
+    margin-bottom: 1rem;
+    color: #e94560;
+}
+
+.cart-table, .checkout-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.cart-table th, .checkout-table th {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid #0f3460;
+    color: #888;
+    font-size: 0.875rem;
+}
+
+.cart-table td, .checkout-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #0f3460;
+}
+
+.cart-total, .checkout-total {
+    text-align: right;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.cart-empty, .checkout-empty {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+}
+
+.confirmation {
+    text-align: center;
+}
+
+.confirmation p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+    #app {
+        max-width: 100%;
+    }
+
+    #messages {
+        max-height: 30vh;
+    }
+
+    .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
